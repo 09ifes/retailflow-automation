@@ -1,0 +1,9 @@
+{
+  "customers": {
+    "default": {
+      "firstName": "Test",
+      "lastName": "Shopper",
+      "postalCode": "AB1 2CD"
+    }
+  }
+}

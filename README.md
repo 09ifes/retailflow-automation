@@ -12,7 +12,7 @@ The framework is delivered in stages. Each stage adds scenarios without changing
 | --- | --- | --- | --- |
 | 1 | Foundation and login slice | CUJ-003, IDV-001, EHR-001, EHR-002 | Delivered |
 | 2 | Catalogue and cart | BRV-001 to BRV-006, CUJ-002 | Delivered |
-| 3 | Checkout and order completion | IDV-002 to IDV-004, EHR-003, CUJ-001 | Planned |
+| 3 | Checkout and order completion | IDV-002 to IDV-004, EHR-003, CUJ-001 | Delivered |
 | 4 | Packaging | Jenkinsfile, traceability check | Planned |
 
 Non-functional scenarios (NFV-001 to NFV-004) are out of scope for this build.
@@ -85,6 +85,7 @@ Serenity shows all tags in the report, so results can be filtered by requirement
 ## Test data
 
 - `testdata/users.json`: valid credentials, referenced by key such as `"standard"`
+- `testdata/customers.json`: checkout details, referenced by key such as `"default"`
 - `testdata/messages.json`: expected application messages, referenced by key such as `"locked_out_user"`
 
 Scenarios that test invalid input state their input values in the feature file, because those values are the point of the test.
@@ -92,6 +93,25 @@ Scenarios that test invalid input state their input values in the feature file, 
 ## Reporting
 
 `serenity.conf` takes screenshots before and after each step (`serenity.take.screenshots = BEFORE_AND_AFTER_EACH_STEP`). Each Gherkin step appears in the report with its screenshots.
+
+## Running in IntelliJ IDEA
+
+Maven (`mvn clean verify`) is the reference way to run the suite. To run and debug from the IDE:
+
+1. Use JDK 21 as the Project SDK and as the Module SDK (Project Structure). IntelliJ 2022.3 predates Java 21 and shows language level 19 for the module, which is expected.
+2. In Settings, Build Tools, Maven, Runner, set the JRE to JDK 21 and leave "Delegate IDE build/run actions to Maven" unticked.
+3. Edit the Cucumber Java run configuration template (Run, Edit Configurations, Edit configuration templates):
+
+| Field | Value |
+| --- | --- |
+| Main class | `io.cucumber.core.cli.Main` |
+| Glue | `retailflow.steps common` |
+| Program arguments | `--plugin org.jetbrains.plugins.cucumber.java.run.CucumberJvm5SMFormatter --plugin io.cucumber.core.plugin.SerenityReporterParallel` |
+| Use classpath of module | `retailflow-automation` |
+
+The first plugin feeds IntelliJ's results tree and the second records the Serenity report and screenshots. Add `--tags "@CUJ-001"` to the program arguments to run by tag, or `-Denvironment=ci` to the VM options to run headless. Alternatively, right-click `RunAllTests` or `RunSmokeTests` and choose Run or Debug.
+
+Keep the project outside OneDrive: it can lock the `target` folder during `mvn clean`.
 
 ## Adding a scenario
 
