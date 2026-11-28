@@ -1,0 +1,100 @@
+# RetailFlow Commerce Platform Automation Initiative
+
+Automated test framework for the RetailFlow Commerce Platform, built with Serenity BDD, Selenium WebDriver, Cucumber, Java 21, Maven and JUnit 4. The application under test is <https://www.saucedemo.com>.
+
+The framework follows the *Automation Framework Design & Architecture* document, and every scenario traces back to the *Requirements Traceability Matrix* (RTM).
+
+## Build status
+
+The framework is delivered in stages. Each stage adds scenarios without changing the structure.
+
+| Stage | Scope | Scenarios | Status |
+| --- | --- | --- | --- |
+| 1 | Foundation and login slice | CUJ-003, IDV-001, EHR-001, EHR-002 | Delivered |
+| 2 | Catalogue and cart | BRV-001 to BRV-006, CUJ-002 | Delivered |
+| 3 | Checkout and order completion | IDV-002 to IDV-004, EHR-003, CUJ-001 | Planned |
+| 4 | Packaging | Jenkinsfile, traceability check | Planned |
+
+Non-functional scenarios (NFV-001 to NFV-004) are out of scope for this build.
+
+## Prerequisites
+
+- Java 21
+- Maven 3.9 or later
+- Google Chrome (Selenium Manager downloads the matching driver automatically)
+
+## Running the tests
+
+```bash
+# Run every scenario and generate the Serenity report
+mvn clean verify
+
+# Run only the smoke scenarios
+mvn clean verify -Dit.test=RunSmokeTests
+
+# Run by requirement or scenario ID
+mvn clean verify -Dcucumber.filter.tags="@REQ-001"
+mvn clean verify -Dcucumber.filter.tags="@CUJ-003"
+
+# Headless, for CI agents
+mvn clean verify -Denvironment=ci
+
+# Another browser
+mvn clean verify -Dwebdriver.driver=firefox
+```
+
+The Serenity report is written to `target/site/serenity/index.html`.
+
+## Project structure
+
+```
+src/test
+├── java
+│   ├── retailflow
+│   │   ├── RunAllTests.java        JUnit runner: all features
+│   │   ├── RunSmokeTests.java      JUnit runner: @smoke only
+│   │   ├── pages                   Page Layer: elements and UI interactions
+│   │   ├── stepLib
+│   │   │   ├── actions             Action Layer: reusable business interactions
+│   │   │   └── checks              Check Layer: reusable validations
+│   │   └── steps                   Step Definition Layer: Cucumber glue
+│   ├── common                      Shared components: hooks, test data access
+│   └── utils                       Helpers: JSON data loader
+└── resources
+    ├── serenity.conf               Browser, timeouts, environments
+    ├── drivers                     Optional manually managed drivers
+    ├── features                    Feature Layer, grouped by test category
+    └── testdata                    users.json, messages.json
+```
+
+Dependencies flow in one direction: features call step definitions, step definitions call actions and checks, and actions and checks call page objects. Step definitions contain no browser logic, and page objects contain no assertions.
+
+## Traceability
+
+Every scenario carries two kinds of tag:
+
+| Tag | Meaning | Example |
+| --- | --- | --- |
+| Scenario ID | The scenario ID defined in the RTM | `@CUJ-003` |
+| Requirement ID | Each business requirement the scenario covers, as listed in the RTM | `@REQ-001` |
+
+Scenarios are named after their RTM title and carry no ID in the name. Where one scenario outline covers several RTM scenarios, each `Examples` block is tagged with its own scenario ID. Suite tags (`@smoke`, `@regression`) select what runs.
+
+Serenity shows all tags in the report, so results can be filtered by requirement or scenario. The tags are a convention checked against the RTM, not enforced by the framework.
+
+## Test data
+
+- `testdata/users.json`: valid credentials, referenced by key such as `"standard"`
+- `testdata/messages.json`: expected application messages, referenced by key such as `"locked_out_user"`
+
+Scenarios that test invalid input state their input values in the feature file, because those values are the point of the test.
+
+## Reporting
+
+`serenity.conf` takes screenshots before and after each step (`serenity.take.screenshots = BEFORE_AND_AFTER_EACH_STEP`). Each Gherkin step appears in the report with its screenshots.
+
+## Adding a scenario
+
+1. Add the scenario to the feature file for its category, tagged with its RTM scenario ID and requirement ID(s).
+2. Reuse an existing step where one fits. Otherwise add a step definition in `retailflow/steps` that delegates to an action or check.
+3. Add page elements to the relevant page object, a business interaction to an action class, or a validation to a check class.
