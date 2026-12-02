@@ -103,7 +103,7 @@
                 Tests are executed by Failsafe during "mvn verify" so that the Serenity
                 report is always aggregated (post-integration-test) before the build is
                 failed by the "verify" goal. By default only RunAllTests is executed;
-                select another runner with -Dit.test=RunSmokeTests
+                run a single class with -Dit.test=<ClassName>
             -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

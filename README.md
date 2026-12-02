@@ -6,14 +6,14 @@ The framework follows the *Automation Framework Design & Architecture* document,
 
 ## Build status
 
-The framework is delivered in stages. Each stage adds scenarios without changing the structure.
+The framework was built in four stages. All 16 in-scope RTM scenarios are implemented.
 
 | Stage | Scope | Scenarios | Status |
 | --- | --- | --- | --- |
 | 1 | Foundation and login slice | CUJ-003, IDV-001, EHR-001, EHR-002 | Delivered |
 | 2 | Catalogue and cart | BRV-001 to BRV-006, CUJ-002 | Delivered |
 | 3 | Checkout and order completion | IDV-002 to IDV-004, EHR-003, CUJ-001 | Delivered |
-| 4 | Packaging | Jenkinsfile, traceability check | Planned |
+| 4 | Packaging | Jenkinsfile, smoke filtering via tags | Delivered |
 
 Non-functional scenarios (NFV-001 to NFV-004) are out of scope for this build.
 
@@ -30,7 +30,7 @@ Non-functional scenarios (NFV-001 to NFV-004) are out of scope for this build.
 mvn clean verify
 
 # Run only the smoke scenarios
-mvn clean verify -Dit.test=RunSmokeTests
+mvn clean verify -Dcucumber.filter.tags="@smoke"
 
 # Run by requirement or scenario ID
 mvn clean verify -Dcucumber.filter.tags="@REQ-001"
@@ -51,8 +51,7 @@ The Serenity report is written to `target/site/serenity/index.html`.
 src/test
 ├── java
 │   ├── retailflow
-│   │   ├── RunAllTests.java        JUnit runner: all features
-│   │   ├── RunSmokeTests.java      JUnit runner: @smoke only
+│   │   ├── RunAllTests.java        JUnit runner: all features, filter with tags
 │   │   ├── pages                   Page Layer: elements and UI interactions
 │   │   ├── stepLib
 │   │   │   ├── actions             Action Layer: reusable business interactions
@@ -64,7 +63,7 @@ src/test
     ├── serenity.conf               Browser, timeouts, environments
     ├── drivers                     Optional manually managed drivers
     ├── features                    Feature Layer, grouped by test category
-    └── testdata                    users.json, messages.json
+    └── testdata                    users.json, customers.json, messages.json
 ```
 
 Dependencies flow in one direction: features call step definitions, step definitions call actions and checks, and actions and checks call page objects. Step definitions contain no browser logic, and page objects contain no assertions.
@@ -80,7 +79,7 @@ Every scenario carries two kinds of tag:
 
 Scenarios are named after their RTM title and carry no ID in the name. Where one scenario outline covers several RTM scenarios, each `Examples` block is tagged with its own scenario ID. Suite tags (`@smoke`, `@regression`) select what runs.
 
-Serenity shows all tags in the report, so results can be filtered by requirement or scenario. The tags are a convention checked against the RTM, not enforced by the framework.
+Serenity shows all tags in the report, so results can be filtered by requirement or scenario. The tags are a convention, and the framework does not enforce them while tests run.
 
 ## Test data
 
@@ -93,6 +92,24 @@ Scenarios that test invalid input state their input values in the feature file, 
 ## Reporting
 
 `serenity.conf` takes screenshots before and after each step (`serenity.take.screenshots = BEFORE_AND_AFTER_EACH_STEP`). Each Gherkin step appears in the report with its screenshots.
+
+## Continuous integration (Jenkins)
+
+The `Jenkinsfile` is a declarative pipeline with a single **Tests** stage: `mvn clean verify -Denvironment=ci` (headless Chrome), with optional filtering.
+
+Build parameters:
+
+| Parameter | Purpose |
+| --- | --- |
+| `CUCUMBER_TAGS` | Cucumber tag expression, for example `@smoke`, `@REQ-004` or `@BRV-003 or @CUJ-002`. Empty runs every scenario |
+| `BROWSER` | `chrome` or `firefox`, passed as `-Dwebdriver.driver` |
+
+After each build the pipeline publishes the Serenity report and archives `target/site/serenity`.
+
+Set up on the Jenkins side:
+- Tools named `jdk-21` and `maven-3.9` in Global Tool Configuration (or change the names in the `tools` block).
+- The HTML Publisher plugin, for the report link.
+- The browser installed on the agent. Selenium Manager downloads the matching driver.
 
 ## Running in IntelliJ IDEA
 
@@ -109,7 +126,7 @@ Maven (`mvn clean verify`) is the reference way to run the suite. To run and deb
 | Program arguments | `--plugin org.jetbrains.plugins.cucumber.java.run.CucumberJvm5SMFormatter --plugin io.cucumber.core.plugin.SerenityReporterParallel` |
 | Use classpath of module | `retailflow-automation` |
 
-The first plugin feeds IntelliJ's results tree and the second records the Serenity report and screenshots. Add `--tags "@CUJ-001"` to the program arguments to run by tag, or `-Denvironment=ci` to the VM options to run headless. Alternatively, right-click `RunAllTests` or `RunSmokeTests` and choose Run or Debug.
+The first plugin feeds IntelliJ's results tree and the second records the Serenity report and screenshots. Add `--tags "@CUJ-001"` to the program arguments to run by tag, or `-Denvironment=ci` to the VM options to run headless. Alternatively, right-click `RunAllTests` and choose Run or Debug.
 
 Keep the project outside OneDrive: it can lock the `target` folder during `mvn clean`.
 
