@@ -8,8 +8,8 @@ pipeline {
     }
 
     tools {
-        jdk 'java_21'
-        maven 'Maven_3.8.1'
+        jdk 'java-21'
+        maven 'Maven-3.8.1'
     }
 
     environment {
