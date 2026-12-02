@@ -4,12 +4,19 @@ pipeline {
     options {
         timestamps()
         timeout(time: 30, unit: 'MINUTES')
-        buildDiscarder(logRotator(numToKeepStr: '20'))
+        buildDiscarder(logRotator(numToKeepStr: '10'))
     }
 
     tools {
-        jdk 'jdk-21'
-        maven 'maven-3.9'
+        jdk 'java_21'
+        maven 'Maven_3.8.1'
+    }
+
+    environment {
+        MAVEN_OPTS = '-Xmx512m'
+        REPORTS_DIR = '/var/lib/jenkins/serenity-reports'
+        REPORT_BASE_URL = 'https://samueljenkins.servemp3.com/serenity-reports'
+        REPORTS_TO_KEEP = '10'
     }
 
     parameters {
@@ -20,9 +27,30 @@ pipeline {
     stages {
         stage('Tests') {
             steps {
+                catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                    script {
+                        String tags = params.CUCUMBER_TAGS?.trim() ? "-Dcucumber.filter.tags=\"${params.CUCUMBER_TAGS.trim()}\"" : ''
+                        runMaven("clean verify -Denvironment=ci -Dwebdriver.driver=${params.BROWSER} ${tags}")
+                    }
+                }
+            }
+        }
+
+        stage('Publish Serenity Report') {
+            when {
+                expression { isUnix() && fileExists('target/site/serenity/index.html') }
+            }
+            steps {
+                sh '''
+                    mkdir -p "$REPORTS_DIR/$JOB_BASE_NAME/$BUILD_NUMBER"
+                    cp -r target/site/serenity/. "$REPORTS_DIR/$JOB_BASE_NAME/$BUILD_NUMBER/"
+                    cd "$REPORTS_DIR/$JOB_BASE_NAME"
+                    ls -1dt */ | tail -n +$((REPORTS_TO_KEEP + 1)) | xargs -r rm -rf
+                '''
                 script {
-                    String tags = params.CUCUMBER_TAGS?.trim() ? "-Dcucumber.filter.tags=\"${params.CUCUMBER_TAGS.trim()}\"" : ''
-                    runMaven("clean verify -Denvironment=ci -Dwebdriver.driver=${params.BROWSER} ${tags}")
+                    String url = "${env.REPORT_BASE_URL}/${env.JOB_BASE_NAME}/${env.BUILD_NUMBER}/index.html"
+                    echo "Serenity report available at: ${url}"
+                    currentBuild.description = "Serenity Report: ${url}"
                 }
             }
         }
@@ -32,14 +60,6 @@ pipeline {
         always {
             junit testResults: 'target/failsafe-reports/*.xml', allowEmptyResults: true
             archiveArtifacts artifacts: 'target/site/serenity/**', allowEmptyArchive: true
-            publishHTML(target: [
-                reportName: 'Serenity Report',
-                reportDir: 'target/site/serenity',
-                reportFiles: 'index.html',
-                keepAll: true,
-                alwaysLinkToLastBuild: true,
-                allowMissing: true
-            ])
         }
     }
 }

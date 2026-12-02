@@ -95,7 +95,10 @@ Scenarios that test invalid input state their input values in the feature file, 
 
 ## Continuous integration (Jenkins)
 
-The `Jenkinsfile` is a declarative pipeline with a single **Tests** stage: `mvn clean verify -Denvironment=ci` (headless Chrome), with optional filtering.
+The `Jenkinsfile` is a declarative pipeline with two stages:
+
+1. **Tests**: `mvn clean verify -Denvironment=ci` (headless Chrome), with optional filtering. A failing scenario marks the build unstable instead of failed, so the next stage still runs.
+2. **Publish Serenity Report**: copies the report to `/var/lib/jenkins/serenity-reports/<job>/<build>` and puts its link in the build description. It runs only on a Linux agent and only when a report was produced, and it keeps the latest 10 reports per job.
 
 Build parameters:
 
@@ -104,12 +107,22 @@ Build parameters:
 | `CUCUMBER_TAGS` | Cucumber tag expression, for example `@smoke`, `@REQ-004` or `@BRV-003 or @CUJ-002`. Empty runs every scenario |
 | `BROWSER` | `chrome` or `firefox`, passed as `-Dwebdriver.driver` |
 
-After each build the pipeline publishes the Serenity report and archives `target/site/serenity`.
+Settings in the `environment` block of the `Jenkinsfile`:
+
+| Variable | Purpose |
+| --- | --- |
+| `MAVEN_OPTS` | Heap for the Maven JVM (`-Xmx512m`, sized for a small instance) |
+| `REPORTS_DIR` | Folder nginx serves under `/serenity-reports` |
+| `REPORT_BASE_URL` | Public address of that folder, used for the link in the build description |
+| `REPORTS_TO_KEEP` | Reports kept per job. Keep it equal to `numToKeepStr` in the `buildDiscarder` option |
 
 Set up on the Jenkins side:
-- Tools named `jdk-21` and `maven-3.9` in Global Tool Configuration (or change the names in the `tools` block).
-- The HTML Publisher plugin, for the report link.
-- The browser installed on the agent. Selenium Manager downloads the matching driver.
+- Tools named `java_21` and `Maven_3.8.1` in Global Tool Configuration (or change the names in the `tools` block).
+- The Timestamper plugin, which is part of the recommended plugin set.
+- Chrome installed on the agent. Selenium Manager downloads the matching driver.
+- A job name without spaces, because it becomes part of the report address.
+
+`target/site/serenity` is also archived with each build as a fallback.
 
 ## Running in IntelliJ IDEA
 
