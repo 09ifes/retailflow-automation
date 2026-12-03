@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="3" name="Product sorting" skipped="0" tests="4" time="22.65" timestamp="2026-12-03 01:58:09"><testcase name="Products can be sorted - &lt;sort_option&gt;"><failure message="[product names] &#13;&#10;group is not sorted according to ReverseComparator comparator because element 0:&#13;&#10;  &quot;Sauce Labs Backpack&quot;&#13;&#10;is not less or equal than element 1:&#13;&#10;  &quot;Sauce Labs Bike Light&quot;&#13;&#10;group was:&#13;&#10;  [&quot;Sauce Labs Backpack&quot;,&#13;&#10;    &quot;Sauce Labs Bike Light&quot;,&#13;&#10;    &quot;Sauce Labs Bolt T-Shirt&quot;,&#13;&#10;    &quot;Sauce Labs Fleece Jacket&quot;,&#13;&#10;    &quot;Sauce Labs Onesie&quot;,&#13;&#10;    &quot;Test.allTheThings() T-Shirt (Red)&quot;]" type="java.lang.AssertionError">[product names] &#13;
+group is not sorted according to ReverseComparator comparator because element 0:&#13;
+  "Sauce Labs Backpack"&#13;
+is not less or equal than element 1:&#13;
+  "Sauce Labs Bike Light"&#13;
+group was:&#13;
+  ["Sauce Labs Backpack",&#13;
+    "Sauce Labs Bike Light",&#13;
+    "Sauce Labs Bolt T-Shirt",&#13;
+    "Sauce Labs Fleece Jacket",&#13;
+    "Sauce Labs Onesie",&#13;
+    "Test.allTheThings() T-Shirt (Red)"]</failure><system-err>[product names] &#13;
+group is not sorted according to ReverseComparator comparator because element 0:&#13;
+  "Sauce Labs Backpack"&#13;
+is not less or equal than element 1:&#13;
+  "Sauce Labs Bike Light"&#13;
+group was:&#13;
+  ["Sauce Labs Backpack",&#13;
+    "Sauce Labs Bike Light",&#13;
+    "Sauce Labs Bolt T-Shirt",&#13;
+    "Sauce Labs Fleece Jacket",&#13;
+    "Sauce Labs Onesie",&#13;
+    "Test.allTheThings() T-Shirt (Red)"]&#13;
+retailflow.stepLib.checks.ProductChecks.productsAreListedInOrder(ProductChecks.java:22)&#13;
+retailflow.steps.CatalogueSteps.theProductsAreListedInOrder(CatalogueSteps.java:34)&#13;
+</system-err></testcase></testsuite>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="2" name="Checkout validation" skipped="0" tests="3" time="15.44" timestamp="2026-12-03 01:59:03"><testcase name="Checkout is refused with a missing field - &lt;missing_field&gt;"><failure message="[checkout error message] expected:&lt;&quot;Error: [Fir]st Name is required&quot;&gt; but was:&lt;&quot;Error: [La]st Name is required&quot;&gt;" type="org.junit.ComparisonFailure">[checkout error message] expected:&lt;"Error: [Fir]st Name is required"&gt; but was:&lt;"Error: [La]st Name is required"&gt;</failure><system-err>[checkout error message] expected:&lt;"Error: [Fir]st Name is required"&gt; but was:&lt;"Error: [La]st Name is required"&gt;&#13;
+retailflow.stepLib.checks.CheckoutChecks.checkoutErrorIsDisplayed(CheckoutChecks.java:31)&#13;
+retailflow.steps.CheckoutSteps.theCheckoutErrorIsDisplayed(CheckoutSteps.java:46)&#13;
+</system-err></testcase></testsuite>

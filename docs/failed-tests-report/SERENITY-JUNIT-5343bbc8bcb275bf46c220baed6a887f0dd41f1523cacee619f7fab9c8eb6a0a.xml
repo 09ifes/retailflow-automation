@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="1" name="Checkout recovery" skipped="0" tests="1" time="4.77" timestamp="2026-12-03 01:58:58"><testcase name="Recovery Following Validation Errors"><failure message="[checkout error message] expected:&lt;&quot;Error: [Fir]st Name is required&quot;&gt; but was:&lt;&quot;Error: [La]st Name is required&quot;&gt;" type="org.junit.ComparisonFailure">[checkout error message] expected:&lt;"Error: [Fir]st Name is required"&gt; but was:&lt;"Error: [La]st Name is required"&gt;</failure><system-err>[checkout error message] expected:&lt;"Error: [Fir]st Name is required"&gt; but was:&lt;"Error: [La]st Name is required"&gt;&#13;
+retailflow.stepLib.checks.CheckoutChecks.checkoutErrorIsDisplayed(CheckoutChecks.java:31)&#13;
+retailflow.steps.CheckoutSteps.theCheckoutErrorIsDisplayed(CheckoutSteps.java:46)&#13;
+</system-err></testcase></testsuite>

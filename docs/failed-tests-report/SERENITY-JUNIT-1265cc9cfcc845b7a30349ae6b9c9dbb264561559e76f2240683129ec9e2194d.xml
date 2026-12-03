@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="1" name="Successful purchase journey" skipped="0" tests="1" time="5.2" timestamp="2026-12-03 01:58:48"><testcase name="Successful Product Purchase Journey"><failure message="[checkout overview page title] expected:&lt;&quot;Checkout: [Overview]&quot;&gt; but was:&lt;&quot;Checkout: [Your Information]&quot;&gt;" type="org.junit.ComparisonFailure">[checkout overview page title] expected:&lt;"Checkout: [Overview]"&gt; but was:&lt;"Checkout: [Your Information]"&gt;</failure><system-err>[checkout overview page title] expected:&lt;"Checkout: [Overview]"&gt; but was:&lt;"Checkout: [Your Information]"&gt;&#13;
+retailflow.stepLib.checks.CheckoutChecks.checkoutOverviewIsDisplayed(CheckoutChecks.java:40)&#13;
+retailflow.steps.CheckoutSteps.theCheckoutOverviewPageIsDisplayed(CheckoutSteps.java:51)&#13;
+</system-err></testcase></testsuite>
