@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetailFlow Defect Log</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1d2433;--muted:#5b6475;--line:#e1e5ec;--accent:#1f5eff;--high:#c4321c;--med:#b36b00}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+main{max-width:900px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--accent)}
+h1{font-size:1.7rem;margin:0 0 8px}
+h2{font-size:1.25rem;margin:0 0 12px}
+h3{font-size:1rem;margin:20px 0 6px}
+.lead{color:var(--muted);margin:0 0 28px}
+.back{font-size:.9rem;margin-bottom:16px;display:inline-block}
+table{border-collapse:collapse;width:100%;font-size:.92rem;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef1f6;font-weight:600}
+.ticket{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin:28px 0}
+.ticket table th{width:200px}
+.sev-high{color:var(--high);font-weight:600}
+.sev-med{color:var(--med);font-weight:600}
+pre{background:#101626;color:#e6ebf5;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:.82rem;line-height:1.45}
+code{background:#eef1f6;padding:1px 5px;border-radius:4px;font-size:.9em}
+pre code{background:none;padding:0}
+figure{margin:12px 0 0}
+figure img{max-width:100%;border:1px solid var(--line);border-radius:6px}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
+ol{margin:6px 0 0;padding-left:22px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../index.html">Back to reports</a>
+<h1>RetailFlow Defect Log</h1>
+<p class="lead">Four defects found by the automated suite when it was run as <code>problem_user</code> on 3 December 2026. <code>problem_user</code> is a deliberately faulty account provided by saucedemo, so these tickets demonstrate defect detection and reporting and are not a verdict on the product. The runs are in the <a href="../failed-tests-report/index.html">failed tests report</a>.</p>
+
+<h2>Defect register</h2>
+<table>
+<tr><th>Key</th><th>Summary</th><th>Severity</th><th>Priority</th><th>Status</th><th>RTM scenarios</th></tr>
+<tr><td><a href="#def-001">DEF-001</a></td><td>Checkout rejects a completed form: First Name is overwritten</td><td>High</td><td>High</td><td>Open</td><td>CUJ-001, EHR-003, IDV-002, IDV-004</td></tr>
+<tr><td><a href="#def-002">DEF-002</a></td><td>Product sorting does not reorder the list</td><td>Medium</td><td>Medium</td><td>Open</td><td>BRV-002, BRV-003, BRV-004</td></tr>
+<tr><td><a href="#def-003">DEF-003</a></td><td>Adding Sauce Labs Bolt T-Shirt to the cart has no effect</td><td>High</td><td>High</td><td>Open</td><td>BRV-006</td></tr>
+<tr><td><a href="#def-004">DEF-004</a></td><td>Removing Sauce Labs Backpack from the product list has no effect</td><td>Medium</td><td>Medium</td><td>Open</td><td>BRV-005</td></tr>
+</table>
+
+<section class="ticket" id="def-001">
+<h2>DEF-001: Checkout rejects a completed form</h2>
+<table>
+<tr><th>Type</th><td>Bug</td></tr>
+<tr><th>Severity</th><td class="sev-high">High</td></tr>
+<tr><th>Priority</th><td>High</td></tr>
+<tr><th>Status</th><td>Open</td></tr>
+<tr><th>Component</th><td>Checkout</td></tr>
+<tr><th>Environment</th><td>https://www.saucedemo.com, user <code>problem_user</code>, Serenity BDD 4.1.20, run on 3 December 2026</td></tr>
+<tr><th>Labels</th><td>checkout, validation, automation-detected</td></tr>
+<tr><th>Linked requirements</th><td>REQ-004, REQ-005</td></tr>
+<tr><th>Linked RTM scenarios</th><td>CUJ-001, EHR-003, IDV-002, IDV-004</td></tr>
+<tr><th>Detected by</th><td>Successful Product Purchase Journey; Recovery Following Validation Errors; Checkout is refused with a missing field (first name, postal code)</td></tr>
+</table>
+<h3>Description</h3>
+<p>The checkout information form does not keep what is typed into the Last Name field. The First Name field ends up holding a single character and Last Name stays empty, so the form is rejected with "Error: Last Name is required" even when every field was filled in. A shopper cannot complete a purchase, and a missing First Name or Postal Code is reported with the wrong message.</p>
+<h3>Steps to reproduce</h3>
+<ol>
+<li>Log in as <code>problem_user</code>.</li>
+<li>Add Sauce Labs Backpack to the cart and open the cart.</li>
+<li>Choose Checkout.</li>
+<li>Enter First Name <code>Test</code>, Last Name <code>Shopper</code> and Postal Code <code>AB1 2CD</code>.</li>
+<li>Choose Continue.</li>
+</ol>
+<h3>Expected result</h3>
+<p>The Checkout: Overview page opens.</p>
+<h3>Actual result</h3>
+<p>The page stays on Checkout: Your Information and shows "Error: Last Name is required". The First Name field contains only the letter "r" and the Last Name field is empty.</p>
+<p>With First Name left empty, the error is "Last Name is required" instead of "First Name is required". With Postal Code left empty it is again "Last Name is required" instead of "Postal Code is required". Leaving Last Name empty gives the expected message only by coincidence, so IDV-003 passed.</p>
+<h3>Logs</h3>
+<p>From the Serenity report, failing step "the checkout overview page is displayed":</p>
+<pre><code>org.junit.ComparisonFailure: [checkout overview page title] expected:&lt;"Checkout: [Overview]"&gt; but was:&lt;"Checkout: [Your Information]"&gt;
+    at retailflow.stepLib.checks.CheckoutChecks.checkoutOverviewIsDisplayed(CheckoutChecks.java:40)
+    at retailflow.steps.CheckoutSteps.theCheckoutOverviewPageIsDisplayed(CheckoutSteps.java:51)</code></pre>
+<p>Failing step "the checkout error is displayed" (EHR-003, IDV-002 and, for the postal code row, IDV-004):</p>
+<pre><code>org.junit.ComparisonFailure: [checkout error message] expected:&lt;"Error: [Fir]st Name is required"&gt; but was:&lt;"Error: [La]st Name is required"&gt;
+    at retailflow.stepLib.checks.CheckoutChecks.checkoutErrorIsDisplayed(CheckoutChecks.java:31)
+    at retailflow.steps.CheckoutSteps.theCheckoutErrorIsDisplayed(CheckoutSteps.java:46)</code></pre>
+<h3>Attachments</h3>
+<figure><img src="images/def-001-checkout-error.png" alt="Checkout error with First Name showing only r and Last Name empty"><figcaption>Checkout form after Continue, with the Last Name error.</figcaption></figure>
+</section>
+
+<section class="ticket" id="def-002">
+<h2>DEF-002: Product sorting does not reorder the list</h2>
+<table>
+<tr><th>Type</th><td>Bug</td></tr>
+<tr><th>Severity</th><td class="sev-med">Medium</td></tr>
+<tr><th>Priority</th><td>Medium</td></tr>
+<tr><th>Status</th><td>Open</td></tr>
+<tr><th>Component</th><td>Product catalogue</td></tr>
+<tr><th>Environment</th><td>https://www.saucedemo.com, user <code>problem_user</code>, Serenity BDD 4.1.20, run on 3 December 2026</td></tr>
+<tr><th>Labels</th><td>catalogue, sorting, automation-detected</td></tr>
+<tr><th>Linked requirements</th><td>REQ-002</td></tr>
+<tr><th>Linked RTM scenarios</th><td>BRV-002, BRV-003, BRV-004</td></tr>
+<tr><th>Detected by</th><td>Products can be sorted, rows Name (Z to A), Price (low to high) and Price (high to low)</td></tr>
+</table>
+<h3>Description</h3>
+<p>Choosing a sort option from the Products drop-down does not change the order of the products. The list stays in name order A to Z. Name (A to Z) appears to work only because it is the default order.</p>
+<h3>Steps to reproduce</h3>
+<ol>
+<li>Log in as <code>problem_user</code>.</li>
+<li>On the Products page, open the sort drop-down.</li>
+<li>Choose Name (Z to A).</li>
+<li>Repeat with Price (low to high) and Price (high to low).</li>
+</ol>
+<h3>Expected result</h3>
+<p>The products are reordered by the chosen option, for example Z to A by name or lowest price first.</p>
+<h3>Actual result</h3>
+<p>The order does not change. The names remain Backpack, Bike Light, Bolt T-Shirt, Fleece Jacket, Onesie, Test.allTheThings() T-Shirt (Red), and the prices remain 29.99, 9.99, 15.99, 49.99, 7.99, 15.99 for both price options.</p>
+<h3>Logs</h3>
+<p>Failing step "the products are listed in Name (Z to A) order":</p>
+<pre><code>java.lang.AssertionError: [product names]
+group is not sorted according to ReverseComparator comparator because element 0:
+  "Sauce Labs Backpack"
+is not less or equal than element 1:
+  "Sauce Labs Bike Light"
+group was:
+  ["Sauce Labs Backpack", "Sauce Labs Bike Light", "Sauce Labs Bolt T-Shirt", "Sauce Labs Fleece Jacket", "Sauce Labs Onesie", "Test.allTheThings() T-Shirt (Red)"]
+    at retailflow.stepLib.checks.ProductChecks.productsAreListedInOrder(ProductChecks.java:22)
+    at retailflow.steps.CatalogueSteps.theProductsAreListedInOrder(CatalogueSteps.java:34)</code></pre>
+<p>Failing step "the products are listed in Price (low to high) order" (message only):</p>
+<pre><code>java.lang.AssertionError: [product prices]
+group is not sorted according to INSTANCE comparator because element 0:
+  29.99
+is not less or equal than element 1:
+  9.99
+group was:
+  [29.99, 9.99, 15.99, 49.99, 7.99, 15.99]</code></pre>
+<h3>Attachments</h3>
+<figure><img src="images/def-002-sorting.png" alt="Products page still sorted Name (A to Z) after the Z to A step"><figcaption>Products page at the Name (Z to A) step. The drop-down and the list are still A to Z.</figcaption></figure>
+</section>
+
+<section class="ticket" id="def-003">
+<h2>DEF-003: Adding Sauce Labs Bolt T-Shirt to the cart has no effect</h2>
+<table>
+<tr><th>Type</th><td>Bug</td></tr>
+<tr><th>Severity</th><td class="sev-high">High</td></tr>
+<tr><th>Priority</th><td>High</td></tr>
+<tr><th>Status</th><td>Open</td></tr>
+<tr><th>Component</th><td>Shopping cart</td></tr>
+<tr><th>Environment</th><td>https://www.saucedemo.com, user <code>problem_user</code>, Serenity BDD 4.1.20, run on 3 December 2026</td></tr>
+<tr><th>Labels</th><td>cart, automation-detected</td></tr>
+<tr><th>Linked requirements</th><td>REQ-003</td></tr>
+<tr><th>Linked RTM scenarios</th><td>BRV-006</td></tr>
+<tr><th>Detected by</th><td>Shopping Cart Contents Update Correctly</td></tr>
+</table>
+<h3>Description</h3>
+<p>Choosing Add to cart on Sauce Labs Bolt T-Shirt does not add it to the cart. The shopper cannot buy this product.</p>
+<h3>Steps to reproduce</h3>
+<ol>
+<li>Log in as <code>problem_user</code>.</li>
+<li>On the Products page, choose Add to cart on Sauce Labs Backpack.</li>
+<li>Choose Add to cart on Sauce Labs Bolt T-Shirt.</li>
+<li>Open the cart.</li>
+</ol>
+<h3>Expected result</h3>
+<p>The cart lists both Sauce Labs Backpack and Sauce Labs Bolt T-Shirt.</p>
+<h3>Actual result</h3>
+<p>The cart lists only Sauce Labs Backpack, and the cart badge shows 1.</p>
+<h3>Logs</h3>
+<p>Failing step "the cart contains only these products":</p>
+<pre><code>java.lang.AssertionError: [products in the cart]
+Expecting actual:
+  ["Sauce Labs Backpack"]
+to contain exactly in any order:
+  ["Sauce Labs Backpack", "Sauce Labs Bolt T-Shirt"]
+but could not find the following elements:
+  ["Sauce Labs Bolt T-Shirt"]
+    at retailflow.stepLib.checks.CartChecks.cartContainsOnly(CartChecks.java:41)
+    at retailflow.steps.CartSteps.theCartContainsOnlyTheseProducts(CartSteps.java:51)</code></pre>
+<h3>Attachments</h3>
+<figure><img src="images/def-003-cart-contents.png" alt="Cart containing only Sauce Labs Backpack"><figcaption>Cart after adding the Backpack and the Bolt T-Shirt, showing the Backpack only.</figcaption></figure>
+</section>
+
+<section class="ticket" id="def-004">
+<h2>DEF-004: Removing Sauce Labs Backpack from the product list has no effect</h2>
+<table>
+<tr><th>Type</th><td>Bug</td></tr>
+<tr><th>Severity</th><td class="sev-med">Medium</td></tr>
+<tr><th>Priority</th><td>Medium</td></tr>
+<tr><th>Status</th><td>Open</td></tr>
+<tr><th>Component</th><td>Shopping cart</td></tr>
+<tr><th>Environment</th><td>https://www.saucedemo.com, user <code>problem_user</code>, Serenity BDD 4.1.20, run on 3 December 2026</td></tr>
+<tr><th>Labels</th><td>cart, automation-detected</td></tr>
+<tr><th>Linked requirements</th><td>REQ-003</td></tr>
+<tr><th>Linked RTM scenarios</th><td>BRV-005</td></tr>
+<tr><th>Detected by</th><td>Shopping Cart Badge Updates Correctly</td></tr>
+</table>
+<h3>Description</h3>
+<p>Choosing Remove on Sauce Labs Backpack in the product list does not take it out of the cart. The Remove button stays in place and the cart badge keeps its old count.</p>
+<h3>Steps to reproduce</h3>
+<ol>
+<li>Log in as <code>problem_user</code>.</li>
+<li>On the Products page, choose Add to cart on Sauce Labs Backpack. The badge shows 1.</li>
+<li>Choose Add to cart on Sauce Labs Bike Light. The badge shows 2.</li>
+<li>Choose Remove on Sauce Labs Backpack.</li>
+</ol>
+<h3>Expected result</h3>
+<p>The Backpack returns to Add to cart and the cart badge shows 1.</p>
+<h3>Actual result</h3>
+<p>The Backpack still shows Remove and the cart badge still shows 2.</p>
+<h3>Logs</h3>
+<p>Failing step "the cart badge shows 1":</p>
+<pre><code>org.junit.ComparisonFailure: [cart badge count] expected:&lt;[1]&gt; but was:&lt;[2]&gt;
+    at retailflow.stepLib.checks.CartChecks.cartBadgeShows(CartChecks.java:29)
+    at retailflow.steps.CartSteps.theCartBadgeShows(CartSteps.java:41)</code></pre>
+<h3>Attachments</h3>
+<figure><img src="images/def-004-cart-badge.png" alt="Product list with cart badge 2 and Remove still shown on Backpack"><figcaption>Product list after choosing Remove on the Backpack. The badge still shows 2.</figcaption></figure>
+</section>
+
+<h2>Severity scale and conventions</h2>
+<table>
+<tr><th>Severity</th><th>Meaning</th></tr>
+<tr><td>Critical</td><td>Blocks a core journey for every user, with no workaround</td></tr>
+<tr><td>High</td><td>Breaks a major function, such as completing a purchase or adding a product</td></tr>
+<tr><td>Medium</td><td>A function behaves incorrectly but the main journey can still be completed</td></tr>
+<tr><td>Low</td><td>Cosmetic or minor, with no effect on the journey</td></tr>
+</table>
+<ul>
+<li><strong>Priority</strong> is the order in which fixes are scheduled. In these tickets it matches severity.</li>
+<li><strong>Status</strong> follows Open, In Progress, Resolved, Closed.</li>
+<li><strong>Keys</strong> are DEF-nnn. Each ticket names the RTM scenario IDs and requirement IDs it affects.</li>
+<li><strong>Evidence</strong> is an excerpt of the failing step's assertion message and the lines of the check and step classes that raised it, plus screenshots from the Serenity report.</li>
+</ul>
+</main>
+</body>
+</html>
