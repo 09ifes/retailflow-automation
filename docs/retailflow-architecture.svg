@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" width="1600" height="980" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
+<title id="t">RetailFlow test automation architecture</title>
+<desc id="d">Requirements trace through the RTM to tagged feature files, which run through step definitions, actions and checks and page objects against saucedemo.com. Code goes from GitHub to a Jenkins pipeline that runs Maven and Failsafe and publishes Serenity reports to nginx and GitHub Pages.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44506A"/></marker></defs>
+<rect width="1600" height="980" fill="#FFFFFF"/>
+<text x="800.0" y="52" font-size="28" font-weight="800" fill="#1D2433" text-anchor="middle">RetailFlow Commerce Platform: Test Automation Architecture</text>
+<text x="800.0" y="80" font-size="15" fill="#5B6475" text-anchor="middle">From business requirements to published test evidence</text>
+<rect x="40" y="110" width="1520" height="170" rx="16" fill="#EEF3FD" stroke="#B9CCF2" stroke-width="1.5"/>
+<text x="64" y="144" font-size="15" font-weight="700" letter-spacing="0.6" fill="#1F4FB8">1  REQUIREMENTS AND TRACEABILITY</text>
+<rect x="280" y="150" width="470" height="105" rx="12" fill="#FFFFFF" stroke="#7FA0E0" stroke-width="1.8"/>
+<text x="515.0" y="184" font-size="17" font-weight="700" fill="#1D2433" text-anchor="middle">Business requirements</text>
+<text x="515.0" y="208" font-size="13.5" fill="#5B6475" text-anchor="middle">REQ-001 to REQ-005</text>
+<text x="515.0" y="228" font-size="13.5" fill="#5B6475" text-anchor="middle">Authentication, catalogue, cart,</text>
+<text x="515.0" y="248" font-size="13.5" fill="#5B6475" text-anchor="middle">checkout, order confirmation</text>
+<rect x="850" y="150" width="470" height="105" rx="12" fill="#FFFFFF" stroke="#7FA0E0" stroke-width="1.8"/>
+<text x="1085.0" y="184" font-size="17" font-weight="700" fill="#1D2433" text-anchor="middle">Requirements Traceability Matrix</text>
+<text x="1085.0" y="208" font-size="13.5" fill="#5B6475" text-anchor="middle">20 scenarios, 16 automated</text>
+<text x="1085.0" y="228" font-size="13.5" fill="#5B6475" text-anchor="middle">Each scenario mapped to requirements</text>
+<line x1="750" y1="202" x2="850" y2="202" stroke="#44506A" stroke-width="2.2" marker-end="url(#ah)"/>
+<text x="800" y="192" font-size="12" fill="#5B6475" text-anchor="middle" font-style="italic">traced to</text>
+<rect x="40" y="320" width="1520" height="300" rx="16" fill="#EDF7F1" stroke="#B4DEC5" stroke-width="1.5"/>
+<text x="64" y="354" font-size="15" font-weight="700" letter-spacing="0.6" fill="#17744A">2  AUTOMATION FRAMEWORK</text>
+<text x="1536" y="354" font-size="13" fill="#17744A" text-anchor="end">Java 21, Serenity BDD, Cucumber, Selenium WebDriver, JUnit 4</text>
+<rect x="95" y="375" width="250" height="120" rx="12" fill="#FFFFFF" stroke="#6DBB92" stroke-width="1.8"/>
+<text x="220.0" y="409" font-size="17" font-weight="700" fill="#1D2433" text-anchor="middle">Feature files</text>
+<text x="220.0" y="433" font-size="13.5" fill="#5B6475" text-anchor="middle">Gherkin scenarios in</text>
+<text x="220.0" y="453" font-size="13.5" fill="#5B6475" text-anchor="middle">business language</text>
+<text x="220.0" y="473" font-size="13.5" fill="#5B6475" text-anchor="middle">tagged with RTM and REQ IDs</text>
+<rect x="385" y="375" width="250" height="120" rx="12" fill="#FFFFFF" stroke="#6DBB92" stroke-width="1.8"/>
+<text x="510.0" y="409" font-size="17" font-weight="700" fill="#1D2433" text-anchor="middle">Step definitions</text>
+<text x="510.0" y="433" font-size="13.5" fill="#5B6475" text-anchor="middle">Glue between Gherkin</text>
+<text x="510.0" y="453" font-size="13.5" fill="#5B6475" text-anchor="middle">and the framework</text>
+<text x="510.0" y="473" font-size="13.5" fill="#5B6475" text-anchor="middle">no browser logic</text>
+<rect x="675" y="375" width="250" height="120" rx="12" fill="#FFFFFF" stroke="#6DBB92" stroke-width="1.8"/>
+<text x="800.0" y="409" font-size="17" font-weight="700" fill="#1D2433" text-anchor="middle">Actions and checks</text>
+<text x="800.0" y="433" font-size="13.5" fill="#5B6475" text-anchor="middle">Reusable shopper actions</text>
+<text x="800.0" y="453" font-size="13.5" fill="#5B6475" text-anchor="middle">and assertions</text>
+<text x="800.0" y="473" font-size="13.5" fill="#5B6475" text-anchor="middle">no locators</text>
+<rect x="965" y="375" width="250" height="120" rx="12" fill="#FFFFFF" stroke="#6DBB92" stroke-width="1.8"/>
+<text x="1090.0" y="409" font-size="17" font-weight="700" fill="#1D2433" text-anchor="middle">Page objects</text>
+<text x="1090.0" y="433" font-size="13.5" fill="#5B6475" text-anchor="middle">Locators and page</text>
+<text x="1090.0" y="453" font-size="13.5" fill="#5B6475" text-anchor="middle">interactions</text>
+<text x="1090.0" y="473" font-size="13.5" fill="#5B6475" text-anchor="middle">no assertions</text>
+<rect x="1255" y="375" width="250" height="120" rx="12" fill="#F4F6F9" stroke="#6DBB92" stroke-width="1.8"/>
+<text x="1380.0" y="409" font-size="17" font-weight="700" fill="#1D2433" text-anchor="middle">Application under test</text>
+<text x="1380.0" y="433" font-size="13.5" fill="#5B6475" text-anchor="middle">saucedemo.com</text>
+<text x="1380.0" y="453" font-size="13.5" fill="#5B6475" text-anchor="middle">Chrome or Firefox,</text>
+<text x="1380.0" y="473" font-size="13.5" fill="#5B6475" text-anchor="middle">headless in CI</text>
+<line x1="345" y1="435" x2="385" y2="435" stroke="#44506A" stroke-width="2.2" marker-end="url(#ah)"/>
+<line x1="635" y1="435" x2="675" y2="435" stroke="#44506A" stroke-width="2.2" marker-end="url(#ah)"/>
+<line x1="925" y1="435" x2="965" y2="435" stroke="#44506A" stroke-width="2.2" marker-end="url(#ah)"/>
+<line x1="1215" y1="435" x2="1255" y2="435" stroke="#44506A" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="560" y="525" width="480" height="70" rx="12" fill="#FFFFFF" stroke="#6DBB92" stroke-width="1.8" stroke-dasharray="6 5"/>
+<text x="800.0" y="559" font-size="17" font-weight="700" fill="#1D2433" text-anchor="middle">Test data and expected messages</text>
+<text x="800.0" y="583" font-size="13.5" fill="#5B6475" text-anchor="middle">JSON files, kept out of the code</text>
+<line x1="800" y1="525" x2="800" y2="495" stroke="#44506A" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#ah)"/>
+<text x="1300" y="540" font-size="13" fill="#1D2433" text-anchor="middle">Layer rule: calls flow one way, left to right</text>
+<text x="1300" y="560" font-size="12.5" fill="#5B6475" text-anchor="middle" font-style="italic">so a UI change touches one place only</text>
+<polyline points="1085,255 1085,298 320,298 320,373" fill="none" stroke="#44506A" stroke-width="2.2" marker-end="url(#ah)"/>
+<text x="700" y="290" font-size="12.5" fill="#5B6475" text-anchor="middle" font-style="italic">scenario IDs and requirement tags go into the feature files</text>
+<rect x="40" y="660" width="1520" height="230" rx="16" fill="#FFF4E8" stroke="#F2CFA3" stroke-width="1.5"/>
+<text x="64" y="694" font-size="15" font-weight="700" letter-spacing="0.6" fill="#A85A0A">3  CI/CD AND REPORTING</text>
+<rect x="95" y="720" width="250" height="110" rx="12" fill="#FFFFFF" stroke="#E5A25C" stroke-width="1.8"/>
+<text x="220.0" y="754" font-size="17" font-weight="700" fill="#1D2433" text-anchor="middle">GitHub repository</text>
+<text x="220.0" y="778" font-size="13.5" fill="#5B6475" text-anchor="middle">Source code,</text>
+<text x="220.0" y="798" font-size="13.5" fill="#5B6475" text-anchor="middle">features and Jenkinsfile</text>
+<rect x="385" y="720" width="250" height="110" rx="12" fill="#FFFFFF" stroke="#E5A25C" stroke-width="1.8"/>
+<text x="510.0" y="754" font-size="17" font-weight="700" fill="#1D2433" text-anchor="middle">Jenkins pipeline</text>
+<text x="510.0" y="778" font-size="13.5" fill="#5B6475" text-anchor="middle">Oracle Cloud, Ubuntu</text>
+<text x="510.0" y="798" font-size="13.5" fill="#5B6475" text-anchor="middle">Tag and browser parameters</text>
+<rect x="675" y="720" width="250" height="110" rx="12" fill="#FFFFFF" stroke="#E5A25C" stroke-width="1.8"/>
+<text x="800.0" y="754" font-size="17" font-weight="700" fill="#1D2433" text-anchor="middle">Maven and Failsafe</text>
+<text x="800.0" y="778" font-size="13.5" fill="#5B6475" text-anchor="middle">Runs the suite</text>
+<text x="800.0" y="798" font-size="13.5" fill="#5B6475" text-anchor="middle">headless Chrome</text>
+<rect x="965" y="720" width="250" height="110" rx="12" fill="#FFFFFF" stroke="#E5A25C" stroke-width="1.8"/>
+<text x="1090.0" y="754" font-size="17" font-weight="700" fill="#1D2433" text-anchor="middle">Serenity report</text>
+<text x="1090.0" y="778" font-size="13.5" fill="#5B6475" text-anchor="middle">Steps, screenshots,</text>
+<text x="1090.0" y="798" font-size="13.5" fill="#5B6475" text-anchor="middle">requirement tags</text>
+<rect x="1255" y="720" width="250" height="110" rx="12" fill="#FFFFFF" stroke="#E5A25C" stroke-width="1.8"/>
+<text x="1380.0" y="754" font-size="17" font-weight="700" fill="#1D2433" text-anchor="middle">Published reports</text>
+<text x="1380.0" y="778" font-size="13.5" fill="#5B6475" text-anchor="middle">Jenkins server (nginx)</text>
+<text x="1380.0" y="798" font-size="13.5" fill="#5B6475" text-anchor="middle">GitHub Pages (permanent)</text>
+<line x1="345" y1="775" x2="385" y2="775" stroke="#44506A" stroke-width="2.2" marker-end="url(#ah)"/>
+<line x1="635" y1="775" x2="675" y2="775" stroke="#44506A" stroke-width="2.2" marker-end="url(#ah)"/>
+<line x1="925" y1="775" x2="965" y2="775" stroke="#44506A" stroke-width="2.2" marker-end="url(#ah)"/>
+<line x1="1215" y1="775" x2="1255" y2="775" stroke="#44506A" stroke-width="2.2" marker-end="url(#ah)"/>
+<line x1="320" y1="620" x2="320" y2="718" stroke="#44506A" stroke-width="2.2" marker-end="url(#ah)"/>
+<text x="334" y="645" font-size="12.5" fill="#5B6475" text-anchor="start" font-style="italic">all code is committed here</text>
+<text x="800.0" y="925" font-size="14" fill="#1D2433" text-anchor="middle">Standard-user baseline: 18 of 18 test cases passed.  Faulty-account run: 9 of 18 failed, exposing 4 defects.</text>
+<text x="800.0" y="950" font-size="13" fill="#5B6475" text-anchor="middle" font-style="italic">Reports and defect log: 09ifes.github.io/retailflow-automation</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozYjIzZjE3MS1mMDY3LTRjYjUtOWMzOC05OGE1MjkyYWM1NTAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBbYzzr4LASgk3ib/zWWgIgAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0MmRmZDk3Yy1lOGJhLTQxMWQtOTdhNC1jNjViZGY0MzVjN2FscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNouoLF6cu6UsbZBwhsIG8qYwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg+j8smvbCJLHensU6T7MQMCFPY5rF3/ZVqmBInusG3KykZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCemOg77i6OYkLMtV8OCelYAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIIHeZDOD/4dAiERJ/Fecy/Zo6PgSeCvfxaE9wI/WZLCqZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSkhZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjNiMjNmMTcxLWYwNjctNGNiNS05YzM4LTk4YTUyOTJhYzU1MC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjE5Nzk0YjIyLTU5MDQtNGJhMS1iNDU4LWU4MDlmYTYyOTY4MHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCD6Pyya9sIksd6exTpPsxAwIU9jmsXf9lWqYEie6wbcrKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggR4Sa1/SzXoftirK36iclr6k0WRaGWQm4gVOOOZQDCFaiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg593REn6R2rMAy7IX19ezKL8Oxo4nT0oAyb6TGOfinxp0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFzsNX7rt4JYonb/MX9bTv/RUNxdrUtdI+hOZIsY+DPgPgxZMHYLtiuSP0B51MzsbJnyQMnHbFw399JMkn8v9z8=</c2pa:manifest></metadata></svg>
