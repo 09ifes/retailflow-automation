@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="0" name="Checkout validation" skipped="0" tests="3" time="5.48" timestamp="2026-12-06 11:50:23"><testcase name="Checkout is refused with a missing field - &lt;missing_field&gt;"/></testsuite>
