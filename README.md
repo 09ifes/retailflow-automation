@@ -131,7 +131,7 @@ The workflow in `.github/workflows/retailflow-tests.yml` runs the same suite on 
 | Input | Meaning |
 | --- | --- |
 | `cucumber_tags` | Cucumber tag expression, for example `@smoke`, `@REQ-004` or `@BRV-003 or @CUJ-002`. Empty runs every scenario |
-| `browser` | `chrome` or `firefox`, passed as `-Dwebdriver.driver` |
+| `browser` | `chrome`, `firefox` or `edge`, passed as `-Dwebdriver.driver` |
 | `publish_report` | When ticked, also publishes the report to the `gh-pages` branch under `docs/runs/<run number>/` and keeps the latest 10 |
 
 Each run adds a result summary to the run page and uploads the Serenity report as an artifact, kept for 30 days. Publishing needs GitHub Pages set to the `gh-pages` branch and the `/docs` folder, and a public repository or a paid GitHub plan.

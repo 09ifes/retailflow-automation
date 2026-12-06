@@ -16,6 +16,7 @@ on:
         options:
           - chrome
           - firefox
+          - edge
       publish_report:
         description: "Also publish the report to GitHub Pages (gh-pages branch, docs/runs/<run number>)"
         required: false
