@@ -16,9 +16,14 @@ on:
         options:
           - chrome
           - firefox
+      publish_report:
+        description: "Also publish the report to GitHub Pages (gh-pages branch, docs/runs/<run number>)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   tests:
@@ -68,3 +73,30 @@ jobs:
             target/failsafe-reports
           if-no-files-found: ignore
           retention-days: 30
+
+      - name: Publish the report to GitHub Pages
+        if: ${{ always() && inputs.publish_report && hashFiles('target/site/serenity/index.html') != '' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          PAGES_DIR="$RUNNER_TEMP/pages"
+          if git ls-remote --exit-code --heads "$REMOTE" gh-pages >/dev/null 2>&1; then
+            git clone --depth 1 --branch gh-pages "$REMOTE" "$PAGES_DIR"
+          else
+            git init -b gh-pages "$PAGES_DIR"
+            git -C "$PAGES_DIR" remote add origin "$REMOTE"
+          fi
+          DEST="$PAGES_DIR/docs/runs/${GITHUB_RUN_NUMBER}"
+          mkdir -p "$DEST"
+          cp -r target/site/serenity/. "$DEST/"
+          touch "$PAGES_DIR/docs/.nojekyll"
+          git -C "$PAGES_DIR" config user.name "github-actions[bot]"
+          git -C "$PAGES_DIR" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$PAGES_DIR" add -A
+          git -C "$PAGES_DIR" commit -m "Publish report for run ${GITHUB_RUN_NUMBER}"
+          git -C "$PAGES_DIR" push origin gh-pages
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          REPO="${GITHUB_REPOSITORY#*/}"
+          echo "Report: https://${OWNER}.github.io/${REPO}/runs/${GITHUB_RUN_NUMBER}/index.html" >> "$GITHUB_STEP_SUMMARY"
