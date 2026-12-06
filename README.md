@@ -124,6 +124,18 @@ Set up on the Jenkins side:
 
 `target/site/serenity` is also archived with each build as a fallback.
 
+## Continuous integration (GitHub Actions)
+
+The workflow in `.github/workflows/retailflow-tests.yml` runs the same suite on GitHub's own machines, so no server is needed. It is started manually: open the **Actions** tab, choose **RetailFlow Tests**, press **Run workflow**, fill in the inputs and run it.
+
+| Input | Meaning |
+| --- | --- |
+| `cucumber_tags` | Cucumber tag expression, for example `@smoke`, `@REQ-004` or `@BRV-003 or @CUJ-002`. Empty runs every scenario |
+| `browser` | `chrome` or `firefox`, passed as `-Dwebdriver.driver` |
+| `publish_report` | When ticked, also publishes the report to the `gh-pages` branch under `docs/runs/<run number>/` and keeps the latest 10 |
+
+Each run adds a result summary to the run page and uploads the Serenity report as an artifact, kept for 30 days. Publishing needs GitHub Pages set to the `gh-pages` branch and the `/docs` folder, and a public repository or a paid GitHub plan.
+
 ## Running in IntelliJ IDEA
 
 Maven (`mvn clean verify`) is the reference way to run the suite. To run and debug from the IDE:
